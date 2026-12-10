@@ -1,26 +1,16 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses\Chat;
+namespace gcgov\ollama\Responses\Chat;
 
-use ArdaGnsrn\Ollama\Contracts\ResponseContract;
+use gcgov\ollama\Contracts\ResponseContract;
 
 class ChatMessageToolCallFunctionResponse implements ResponseContract
 {
-    /**
-     * @param string $name
-     * @param array $arguments
-     */
     private function __construct(
         public readonly string $name,
-        public readonly array  $arguments,
-    )
-    {
-    }
+        public readonly array $arguments,
+    ) {}
 
-    /**
-     * @param array $attributes
-     * @return ChatMessageToolCallFunctionResponse
-     */
     public static function from(array $attributes): ChatMessageToolCallFunctionResponse
     {
         return new self(
@@ -29,9 +19,6 @@ class ChatMessageToolCallFunctionResponse implements ResponseContract
         );
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

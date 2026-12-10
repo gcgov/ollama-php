@@ -1,11 +1,11 @@
 <?php
 
-use ArdaGnsrn\Ollama\Ollama;
-use ArdaGnsrn\Ollama\Resources\Blobs;
-use ArdaGnsrn\Ollama\Resources\Chat;
-use ArdaGnsrn\Ollama\Resources\Completions;
-use ArdaGnsrn\Ollama\Resources\Embed;
-use ArdaGnsrn\Ollama\Resources\Models;
+use gcgov\ollama\Ollama;
+use gcgov\ollama\Resources\Blobs;
+use gcgov\ollama\Resources\Chat;
+use gcgov\ollama\Resources\Completions;
+use gcgov\ollama\Resources\Embed;
+use gcgov\ollama\Resources\Models;
 
 it('may create a client', function () {
     $client = Ollama::client();
@@ -50,13 +50,13 @@ it('has models', function () {
 });
 
 it('can tell when ollama is running', function () {
-   $client = Ollama::client();
+    $client = Ollama::client();
 
-   expect($client->isRunning())->toBeTrue();
-});
+    expect($client->isRunning())->toBeTrue();
+})->group('integration');
 
 it('can tell when ollama is not running', function () {
-   $client = Ollama::client('http://localhost:9999/not_ollama');
+    $client = Ollama::client('http://localhost:9999/not_ollama');
 
-   expect($client->isRunning())->toBeFalse();
+    expect($client->isRunning())->toBeFalse();
 });

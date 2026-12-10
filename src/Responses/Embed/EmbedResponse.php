@@ -1,32 +1,19 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses\Embed;
+namespace gcgov\ollama\Responses\Embed;
 
-use ArdaGnsrn\Ollama\Contracts\ResponseContract;
+use gcgov\ollama\Contracts\ResponseContract;
 
 class EmbedResponse implements ResponseContract
 {
-    /**
-     * @param string $model
-     * @param array $embeddings
-     * @param int $totalDuration
-     * @param int $loadDuration
-     * @param int $promptEvalCount
-     */
     private function __construct(
         public readonly string $model,
-        public readonly array  $embeddings,
-        public readonly int    $totalDuration,
-        public readonly int    $loadDuration,
-        public readonly int    $promptEvalCount,
-    )
-    {
-    }
+        public readonly array $embeddings,
+        public readonly int $totalDuration,
+        public readonly int $loadDuration,
+        public readonly int $promptEvalCount,
+    ) {}
 
-    /**
-     * @param array $attributes
-     * @return EmbedResponse
-     */
     public static function from(array $attributes): EmbedResponse
     {
         return new self(
@@ -38,9 +25,6 @@ class EmbedResponse implements ResponseContract
         );
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

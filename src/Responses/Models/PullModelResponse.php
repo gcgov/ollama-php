@@ -1,30 +1,18 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses\Models;
+namespace gcgov\ollama\Responses\Models;
 
-use ArdaGnsrn\Ollama\Contracts\ResponseContract;
+use gcgov\ollama\Contracts\ResponseContract;
 
 class PullModelResponse implements ResponseContract
 {
-    /**
-     * @param string $status
-     * @param string|null $digest
-     * @param int|null $total
-     * @param int|null $completed
-     */
     private function __construct(
-        public readonly string  $status,
+        public readonly string $status,
         public readonly ?string $digest,
-        public readonly ?int    $total,
-        public readonly ?int    $completed,
-    )
-    {
-    }
+        public readonly ?int $total,
+        public readonly ?int $completed,
+    ) {}
 
-    /**
-     * @param array $attributes
-     * @return PullModelResponse
-     */
     public static function from(array $attributes): PullModelResponse
     {
         return new self(
@@ -35,9 +23,6 @@ class PullModelResponse implements ResponseContract
         );
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

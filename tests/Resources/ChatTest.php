@@ -1,9 +1,9 @@
 <?php
 
-use ArdaGnsrn\Ollama\Ollama;
-use ArdaGnsrn\Ollama\Responses\Chat\ChatMessageResponse;
-use ArdaGnsrn\Ollama\Responses\Chat\ChatResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Ollama;
+use gcgov\ollama\Responses\Chat\ChatMessageResponse;
+use gcgov\ollama\Responses\Chat\ChatResponse;
+use gcgov\ollama\Responses\StreamResponse;
 
 test('create chat', function () {
     $client = Ollama::client();

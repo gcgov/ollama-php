@@ -1,9 +1,9 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses;
+namespace gcgov\ollama\Responses;
 
-use ArdaGnsrn\Ollama\Contracts\StreamResponseContract;
 use Exception;
+use gcgov\ollama\Contracts\StreamResponseContract;
 use Generator;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
@@ -11,28 +11,24 @@ use Psr\Http\Message\StreamInterface;
 
 class StreamResponse implements StreamResponseContract
 {
-    /**
-     * @param string $responseClass
-     * @param ResponseInterface $response
-     */
     public function __construct(
-        private readonly string            $responseClass,
+        private readonly string $responseClass,
         private readonly ResponseInterface $response,
-    )
-    {
+    ) {
         //
     }
 
     /**
-     * @return Generator
      * @throws JsonException
      */
     public function getIterator(): Generator
     {
-        while (!$this->response->getBody()->eof()) {
+        while (! $this->response->getBody()->eof()) {
             $line = $this->readLine($this->response->getBody());
 
-            if (empty($line)) continue;
+            if (empty($line)) {
+                continue;
+            }
 
             $response = json_decode($line, true, flags: JSON_THROW_ON_ERROR);
 
@@ -51,7 +47,7 @@ class StreamResponse implements StreamResponseContract
     {
         $buffer = '';
 
-        while (!$stream->eof()) {
+        while (! $stream->eof()) {
             if ('' === ($byte = $stream->read(1))) {
                 return $buffer;
             }

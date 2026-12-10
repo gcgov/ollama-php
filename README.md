@@ -4,18 +4,6 @@ This is a PHP library for Ollama. Ollama is an open-source project that serves a
 for running LLMs on your local
 machine. It acts as a bridge between the complexities of LLM technology and the desire for an accessible and
 customizable AI experience.
-<p align="left">
-<a href="https://packagist.org/packages/ardagnsrn/ollama-php"><img alt="Total Downloads" src="https://img.shields.io/packagist/dt/ardagnsrn/ollama-php"></a>
-<a href="https://packagist.org/packages/ardagnsrn/ollama-php"><img alt="Latest Version" src="https://img.shields.io/packagist/v/ardagnsrn/ollama-php"></a>
-<a href="https://packagist.org/packages/ardagnsrn/ollama-php"><img alt="License" src="https://img.shields.io/github/license/ardagnsrn/ollama-php"></a>
-</p>
-
-## ☕️ Buy me a coffee
-
-Whether you use this project, have learned something from it, or just like it, please consider supporting it by buying
-me a coffee, so I can dedicate more time on open-source projects like this :)
-
-<a href="https://www.buymeacoffee.com/ardagnsrn" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
 
 ## Table of Contents
 
@@ -52,7 +40,7 @@ me a coffee, so I can dedicate more time on open-source projects like this :)
 
 ## Get Started
 
-> **Requires [PHP 8.1+](https://php.net/releases/)**\
+> **Requires [PHP 8.3+](https://php.net/releases/)**\
 > **Requires [Ollama](https://ollama.com/)**
 
 > You can find Official Ollama documentation [here](https://github.com/ollama/ollama/blob/main/docs/api.md).
@@ -60,17 +48,17 @@ me a coffee, so I can dedicate more time on open-source projects like this :)
 First, install Ollama PHP via the [Composer](https://getcomposer.org/) package manager:
 
 ```bash
-composer require ardagnsrn/ollama-php
+composer require gcgov/ollama-php
 ```
 
 Then, you can create a new Ollama client instance:
 
 ```php
 // with default base URL
-$client = \ArdaGnsrn\Ollama\Ollama::client();
+$client = \gcgov\ollama\Ollama::client();
 
 // or with custom base URL
-$client = \ArdaGnsrn\Ollama\Ollama::client('http://localhost:11434');
+$client = \gcgov\ollama\Ollama::client('http://localhost:11434');
 ```
 
 ## Usage

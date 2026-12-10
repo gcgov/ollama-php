@@ -1,6 +1,6 @@
 <?php
 
-namespace ArdaGnsrn\Ollama;
+namespace gcgov\ollama;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
@@ -8,29 +8,19 @@ use Psr\Http\Message\ResponseInterface;
 
 class OllamaClient
 {
-    /**
-     * @var Client
-     */
     private Client $guzzleClient;
 
-    /**
-     * @param string $host
-     * @param string|null $apiKey
-     * @param int|null $timeout
-     */
     public function __construct(
-        private string           $host = 'http://localhost:11434',
+        private string $host = 'http://localhost:11434',
         private readonly ?string $apiKey = null,
-        private readonly ?int    $timeout = 10
-    )
-    {
+        private readonly ?int $timeout = 10
+    ) {
         $this->host = rtrim($host, '/');
         $this->guzzleClient = new Client($this->clientOptions());
     }
 
     /**
-     * @param int|null $timeout
-     * @return array
+     * @param  int|null  $timeout
      */
     private function clientOptions(): array
     {
@@ -41,12 +31,10 @@ class OllamaClient
         if ($this->apiKey !== null) {
             $opts['headers'] = ['Authorization' => "Bearer {$this->apiKey}"];
         }
+
         return $opts;
     }
 
-    /**
-     * @return bool
-     */
     public function isRunning(): bool
     {
         try {
@@ -55,17 +43,15 @@ class OllamaClient
                 ->getBody()
                 ->getContents();
 
-            return ($response === 'Ollama is running');
+            return $response === 'Ollama is running';
         } catch (GuzzleException $ex) {
             return false;
         }
     }
 
     /**
-     * @param $endpoint
-     * @param $parameters
-     * @param $parseJson
      * @return mixed|ResponseInterface
+     *
      * @throws GuzzleException
      */
     public function get($endpoint, $parameters = [], $parseJson = true)
@@ -74,17 +60,16 @@ class OllamaClient
             'query' => $parameters,
         ]);
 
-        if (!$parseJson) return $response;
+        if (! $parseJson) {
+            return $response;
+        }
 
         return json_decode($response->getBody(), true);
     }
 
     /**
-     * @param $endpoint
-     * @param $parameters
-     * @param $stream
-     * @param $parseJson
      * @return mixed|ResponseInterface
+     *
      * @throws GuzzleException
      */
     public function post($endpoint, $parameters = [], $stream = false, $parseJson = true)
@@ -97,15 +82,14 @@ class OllamaClient
             'stream' => $stream,
         ]);
 
-        if ($stream || !$parseJson) return $response;
+        if ($stream || ! $parseJson) {
+            return $response;
+        }
 
         return json_decode($response->getBody(), true);
     }
 
     /**
-     * @param $endpoint
-     * @param $parameters
-     * @return ResponseInterface
      * @throws GuzzleException
      */
     public function delete($endpoint, $parameters = []): ResponseInterface

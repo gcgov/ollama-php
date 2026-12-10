@@ -1,10 +1,7 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Contracts;
+namespace gcgov\ollama\Contracts;
 
 use IteratorAggregate;
 
-interface StreamResponseContract extends IteratorAggregate
-{
-
-}
+interface StreamResponseContract extends IteratorAggregate {}

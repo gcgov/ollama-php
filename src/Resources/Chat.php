@@ -1,42 +1,29 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Resources;
+namespace gcgov\ollama\Resources;
 
-use ArdaGnsrn\Ollama\Contracts\ChatContract;
-use ArdaGnsrn\Ollama\OllamaClient;
-use ArdaGnsrn\Ollama\Responses\Chat\ChatResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Contracts\ChatContract;
+use gcgov\ollama\OllamaClient;
+use gcgov\ollama\Responses\Chat\ChatResponse;
+use gcgov\ollama\Responses\StreamResponse;
 use InvalidArgumentException;
 
 final class Chat implements ChatContract
 {
-    /**
-     * @var OllamaClient
-     */
     private OllamaClient $ollamaClient;
 
-    /**
-     * @param OllamaClient $ollamaClient
-     */
     public function __construct(OllamaClient $ollamaClient)
     {
         $this->ollamaClient = $ollamaClient;
     }
 
-    /**
-     * @param array $parameters
-     * @return ChatResponse
-     */
     public function create(array $parameters): ChatResponse
     {
         $response = $this->ollamaClient->post('chat', $parameters, false);
+
         return ChatResponse::from($response);
     }
 
-    /**
-     * @param array $parameters
-     * @return StreamResponse
-     */
     public function createStreamed(array $parameters): StreamResponse
     {
         if (isset($parameters['tools'])) {
@@ -44,6 +31,7 @@ final class Chat implements ChatContract
         }
 
         $response = $this->ollamaClient->post('chat', $parameters, true);
+
         return new StreamResponse(ChatResponse::class, $response);
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
-use ArdaGnsrn\Ollama\Ollama;
-use ArdaGnsrn\Ollama\Responses\Completions\CompletionResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Ollama;
+use gcgov\ollama\Responses\Completions\CompletionResponse;
+use gcgov\ollama\Responses\StreamResponse;
 
 test('create completions', function () {
     $client = Ollama::client();
