@@ -6,39 +6,20 @@ use gcgov\ollama\Contracts\ResponseContract;
 
 class CompletionResponse implements ResponseContract
 {
-    /**
-     * @param string $model
-     * @param string $createdAt
-     * @param string $response
-     * @param bool $done
-     * @param string|null $doneReason
-     * @param int|float|null $totalDuration
-     * @param int|null $loadDuration
-     * @param int|null $promptEvalCount
-     * @param int|null $promptEvalDuration
-     * @param int|null $evalCount
-     * @param int|null $evalDuration
-     */
     private function __construct(
-        public readonly string         $model,
-        public readonly string         $createdAt,
-        public readonly string         $response,
-        public readonly bool           $done,
-        public readonly ?string        $doneReason,
+        public readonly string $model,
+        public readonly string $createdAt,
+        public readonly string $response,
+        public readonly bool $done,
+        public readonly ?string $doneReason,
         public readonly int|float|null $totalDuration,
-        public readonly ?int           $loadDuration,
-        public readonly ?int           $promptEvalCount,
-        public readonly ?int           $promptEvalDuration,
-        public readonly ?int           $evalCount,
-        public readonly ?int           $evalDuration,
-    )
-    {
-    }
+        public readonly ?int $loadDuration,
+        public readonly ?int $promptEvalCount,
+        public readonly ?int $promptEvalDuration,
+        public readonly ?int $evalCount,
+        public readonly ?int $evalDuration,
+    ) {}
 
-    /**
-     * @param array $attributes
-     * @return CompletionResponse
-     */
     public static function from(array $attributes): CompletionResponse
     {
         return new self(
@@ -56,9 +37,6 @@ class CompletionResponse implements ResponseContract
         );
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

@@ -6,29 +6,15 @@ use gcgov\ollama\Contracts\ResponseContract;
 
 class ListModelsModelDetailsResponse implements ResponseContract
 {
-    /**
-     * @param string $format
-     * @param string $family
-     * @param string $parameterSize
-     * @param string $quantizationLevel
-     * @param array $families
-     * @param string $parentModel
-     */
     private function __construct(
         public readonly string $format,
         public readonly string $family,
         public readonly string $parameterSize,
         public readonly string $quantizationLevel,
-        public readonly array  $families = [],
+        public readonly array $families = [],
         public readonly string $parentModel = '',
-    )
-    {
-    }
+    ) {}
 
-    /**
-     * @param array $attributes
-     * @return ListModelsModelDetailsResponse
-     */
     public static function from(array $attributes): ListModelsModelDetailsResponse
     {
         return new self(
@@ -41,9 +27,6 @@ class ListModelsModelDetailsResponse implements ResponseContract
         );
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

@@ -6,23 +6,12 @@ use gcgov\ollama\Contracts\ResponseContract;
 
 class PushModelResponse implements ResponseContract
 {
-    /**
-     * @param string $status
-     * @param string|null $digest
-     * @param int|null $total
-     */
     private function __construct(
-        public readonly string  $status,
+        public readonly string $status,
         public readonly ?string $digest,
-        public readonly ?int    $total,
-    )
-    {
-    }
+        public readonly ?int $total,
+    ) {}
 
-    /**
-     * @param array $attributes
-     * @return PushModelResponse
-     */
     public static function from(array $attributes): PushModelResponse
     {
         return new self(
@@ -32,9 +21,6 @@ class PushModelResponse implements ResponseContract
         );
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

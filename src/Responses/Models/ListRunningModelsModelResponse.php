@@ -6,31 +6,16 @@ use gcgov\ollama\Contracts\ResponseContract;
 
 class ListRunningModelsModelResponse implements ResponseContract
 {
-    /**
-     * @param string $name
-     * @param string $model
-     * @param int $size
-     * @param string $digest
-     * @param ListModelsModelDetailsResponse $details
-     * @param string $expiresAt
-     * @param int $sizeVram
-     */
     private function __construct(
-        public readonly string                         $name,
-        public readonly string                         $model,
-        public readonly int                            $size,
-        public readonly string                         $digest,
+        public readonly string $name,
+        public readonly string $model,
+        public readonly int $size,
+        public readonly string $digest,
         public readonly ListModelsModelDetailsResponse $details,
-        public readonly string                         $expiresAt,
-        public readonly int                            $sizeVram,
-    )
-    {
-    }
+        public readonly string $expiresAt,
+        public readonly int $sizeVram,
+    ) {}
 
-    /**
-     * @param array $attributes
-     * @return ListRunningModelsModelResponse
-     */
     public static function from(array $attributes): ListRunningModelsModelResponse
     {
         return new self(
@@ -44,9 +29,6 @@ class ListRunningModelsModelResponse implements ResponseContract
         );
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [
