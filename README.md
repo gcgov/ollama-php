@@ -40,7 +40,7 @@ customizable AI experience.
 
 ## Get Started
 
-> **Requires [PHP 8.1+](https://php.net/releases/)**\
+> **Requires [PHP 8.3+](https://php.net/releases/)**\
 > **Requires [Ollama](https://ollama.com/)**
 
 > You can find Official Ollama documentation [here](https://github.com/ollama/ollama/blob/main/docs/api.md).
