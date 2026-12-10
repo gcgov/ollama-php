@@ -1,9 +1,9 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Contracts;
+namespace gcgov\ollama\Contracts;
 
-use ArdaGnsrn\Ollama\Responses\Completions\CompletionResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Responses\Completions\CompletionResponse;
+use gcgov\ollama\Responses\StreamResponse;
 
 interface CompletionsContract
 {

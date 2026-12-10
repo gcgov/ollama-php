@@ -1,10 +1,10 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Resources;
+namespace gcgov\ollama\Resources;
 
-use ArdaGnsrn\Ollama\Contracts\EmbedContract;
-use ArdaGnsrn\Ollama\OllamaClient;
-use ArdaGnsrn\Ollama\Responses\Embed\EmbedResponse;
+use gcgov\ollama\Contracts\EmbedContract;
+use gcgov\ollama\OllamaClient;
+use gcgov\ollama\Responses\Embed\EmbedResponse;
 
 final class Embed implements EmbedContract
 {

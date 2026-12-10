@@ -1,11 +1,11 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Resources;
+namespace gcgov\ollama\Resources;
 
-use ArdaGnsrn\Ollama\Contracts\CompletionsContract;
-use ArdaGnsrn\Ollama\OllamaClient;
-use ArdaGnsrn\Ollama\Responses\Completions\CompletionResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Contracts\CompletionsContract;
+use gcgov\ollama\OllamaClient;
+use gcgov\ollama\Responses\Completions\CompletionResponse;
+use gcgov\ollama\Responses\StreamResponse;
 
 final class Completions implements CompletionsContract
 {

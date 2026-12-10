@@ -1,14 +1,14 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Contracts;
+namespace gcgov\ollama\Contracts;
 
-use ArdaGnsrn\Ollama\Responses\Models\CreateModelResponse;
-use ArdaGnsrn\Ollama\Responses\Models\ListModelsResponse;
-use ArdaGnsrn\Ollama\Responses\Models\ListRunningModelsResponse;
-use ArdaGnsrn\Ollama\Responses\Models\PullModelResponse;
-use ArdaGnsrn\Ollama\Responses\Models\PushModelResponse;
-use ArdaGnsrn\Ollama\Responses\Models\ShowModelResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Responses\Models\CreateModelResponse;
+use gcgov\ollama\Responses\Models\ListModelsResponse;
+use gcgov\ollama\Responses\Models\ListRunningModelsResponse;
+use gcgov\ollama\Responses\Models\PullModelResponse;
+use gcgov\ollama\Responses\Models\PushModelResponse;
+use gcgov\ollama\Responses\Models\ShowModelResponse;
+use gcgov\ollama\Responses\StreamResponse;
 
 interface ModelsContract
 {

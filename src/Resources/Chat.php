@@ -1,11 +1,11 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Resources;
+namespace gcgov\ollama\Resources;
 
-use ArdaGnsrn\Ollama\Contracts\ChatContract;
-use ArdaGnsrn\Ollama\OllamaClient;
-use ArdaGnsrn\Ollama\Responses\Chat\ChatResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Contracts\ChatContract;
+use gcgov\ollama\OllamaClient;
+use gcgov\ollama\Responses\Chat\ChatResponse;
+use gcgov\ollama\Responses\StreamResponse;
 use InvalidArgumentException;
 
 final class Chat implements ChatContract

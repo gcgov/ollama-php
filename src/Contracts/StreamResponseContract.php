@@ -1,6 +1,6 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Contracts;
+namespace gcgov\ollama\Contracts;
 
 use IteratorAggregate;
 

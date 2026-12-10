@@ -1,8 +1,8 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses;
+namespace gcgov\ollama\Responses;
 
-use ArdaGnsrn\Ollama\Contracts\StreamResponseContract;
+use gcgov\ollama\Contracts\StreamResponseContract;
 use Exception;
 use Generator;
 use JsonException;

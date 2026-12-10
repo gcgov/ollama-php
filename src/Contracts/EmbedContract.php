@@ -1,8 +1,8 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Contracts;
+namespace gcgov\ollama\Contracts;
 
-use ArdaGnsrn\Ollama\Responses\Embed\EmbedResponse;
+use gcgov\ollama\Responses\Embed\EmbedResponse;
 
 interface EmbedContract
 {

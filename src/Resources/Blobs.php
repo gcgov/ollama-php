@@ -1,9 +1,9 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Resources;
+namespace gcgov\ollama\Resources;
 
-use ArdaGnsrn\Ollama\Contracts\BlobsContract;
-use ArdaGnsrn\Ollama\OllamaClient;
+use gcgov\ollama\Contracts\BlobsContract;
+use gcgov\ollama\OllamaClient;
 use Exception;
 
 final class Blobs implements BlobsContract

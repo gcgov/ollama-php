@@ -1,0 +1,49 @@
+name: Integration tests
+
+# These tests call a live Ollama server and download the llama3.1 model (about 5 GB).
+# They run on demand and once a week, not on every push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: Ollama integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction --no-progress
+
+      - name: Install Ollama
+        run: curl -fsSL https://ollama.com/install.sh | sh
+
+      - name: Wait for the Ollama server
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:11434/api/version && exit 0
+            sleep 2
+          done
+          echo "The Ollama server did not start." >&2
+          exit 1
+
+      - name: Pull the llama3.1 model
+        run: ollama pull llama3.1
+
+      - name: Run integration tests
+        run: vendor/bin/pest --group=integration

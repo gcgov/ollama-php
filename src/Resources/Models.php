@@ -1,16 +1,16 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Resources;
+namespace gcgov\ollama\Resources;
 
-use ArdaGnsrn\Ollama\Contracts\ModelsContract;
-use ArdaGnsrn\Ollama\OllamaClient;
-use ArdaGnsrn\Ollama\Responses\Models\CreateModelResponse;
-use ArdaGnsrn\Ollama\Responses\Models\ListModelsResponse;
-use ArdaGnsrn\Ollama\Responses\Models\ListRunningModelsResponse;
-use ArdaGnsrn\Ollama\Responses\Models\PullModelResponse;
-use ArdaGnsrn\Ollama\Responses\Models\PushModelResponse;
-use ArdaGnsrn\Ollama\Responses\Models\ShowModelResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Contracts\ModelsContract;
+use gcgov\ollama\OllamaClient;
+use gcgov\ollama\Responses\Models\CreateModelResponse;
+use gcgov\ollama\Responses\Models\ListModelsResponse;
+use gcgov\ollama\Responses\Models\ListRunningModelsResponse;
+use gcgov\ollama\Responses\Models\PullModelResponse;
+use gcgov\ollama\Responses\Models\PushModelResponse;
+use gcgov\ollama\Responses\Models\ShowModelResponse;
+use gcgov\ollama\Responses\StreamResponse;
 use Exception;
 
 final class Models implements ModelsContract

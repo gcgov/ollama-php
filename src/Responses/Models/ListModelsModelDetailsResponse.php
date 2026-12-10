@@ -1,8 +1,8 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses\Models;
+namespace gcgov\ollama\Responses\Models;
 
-use ArdaGnsrn\Ollama\Contracts\ResponseContract;
+use gcgov\ollama\Contracts\ResponseContract;
 
 class ListModelsModelDetailsResponse implements ResponseContract
 {

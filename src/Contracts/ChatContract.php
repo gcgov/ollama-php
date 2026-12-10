@@ -1,9 +1,9 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Contracts;
+namespace gcgov\ollama\Contracts;
 
-use ArdaGnsrn\Ollama\Responses\Chat\ChatResponse;
-use ArdaGnsrn\Ollama\Responses\StreamResponse;
+use gcgov\ollama\Responses\Chat\ChatResponse;
+use gcgov\ollama\Responses\StreamResponse;
 
 interface ChatContract
 {

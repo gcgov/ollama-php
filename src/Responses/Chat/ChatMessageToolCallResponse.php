@@ -1,8 +1,8 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses\Chat;
+namespace gcgov\ollama\Responses\Chat;
 
-use ArdaGnsrn\Ollama\Contracts\ResponseContract;
+use gcgov\ollama\Contracts\ResponseContract;
 
 class ChatMessageToolCallResponse implements ResponseContract
 {

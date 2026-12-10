@@ -1,6 +1,6 @@
 <?php
 
-namespace ArdaGnsrn\Ollama;
+namespace gcgov\ollama;
 
 final class Ollama
 {

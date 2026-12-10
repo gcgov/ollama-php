@@ -1,8 +1,8 @@
 <?php
 
-namespace ArdaGnsrn\Ollama\Responses\Completions;
+namespace gcgov\ollama\Responses\Completions;
 
-use ArdaGnsrn\Ollama\Contracts\ResponseContract;
+use gcgov\ollama\Contracts\ResponseContract;
 
 class CompletionResponse implements ResponseContract
 {

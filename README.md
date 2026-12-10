@@ -60,17 +60,17 @@ me a coffee, so I can dedicate more time on open-source projects like this :)
 First, install Ollama PHP via the [Composer](https://getcomposer.org/) package manager:
 
 ```bash
-composer require ardagnsrn/ollama-php
+composer require gcgov/ollama-php
 ```
 
 Then, you can create a new Ollama client instance:
 
 ```php
 // with default base URL
-$client = \ArdaGnsrn\Ollama\Ollama::client();
+$client = \gcgov\ollama\Ollama::client();
 
 // or with custom base URL
-$client = \ArdaGnsrn\Ollama\Ollama::client('http://localhost:11434');
+$client = \gcgov\ollama\Ollama::client('http://localhost:11434');
 ```
 
 ## Usage
