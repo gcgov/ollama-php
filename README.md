@@ -4,11 +4,6 @@ This is a PHP library for Ollama. Ollama is an open-source project that serves a
 for running LLMs on your local
 machine. It acts as a bridge between the complexities of LLM technology and the desire for an accessible and
 customizable AI experience.
-<p align="left">
-<a href="https://packagist.org/packages/gcgov/ollama-php"><img alt="Total Downloads" src="https://img.shields.io/packagist/dt/gcgov/ollama-php"></a>
-<a href="https://packagist.org/packages/gcgov/ollama-php"><img alt="Latest Version" src="https://img.shields.io/packagist/v/gcgov/ollama-php"></a>
-<a href="https://packagist.org/packages/gcgov/ollama-php"><img alt="License" src="https://img.shields.io/github/license/gcgov/ollama-php"></a>
-</p>
 
 ## Table of Contents
 
