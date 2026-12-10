@@ -50,13 +50,13 @@ it('has models', function () {
 });
 
 it('can tell when ollama is running', function () {
-   $client = Ollama::client();
+    $client = Ollama::client();
 
-   expect($client->isRunning())->toBeTrue();
-});
+    expect($client->isRunning())->toBeTrue();
+})->group('integration');
 
 it('can tell when ollama is not running', function () {
-   $client = Ollama::client('http://localhost:9999/not_ollama');
+    $client = Ollama::client('http://localhost:9999/not_ollama');
 
-   expect($client->isRunning())->toBeFalse();
+    expect($client->isRunning())->toBeFalse();
 });
